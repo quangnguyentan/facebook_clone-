@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+
+@theme {
+  --color-icon-muted: #b0b3b8;
+  --color-primary : #4F5152
+  /* ... thêm các biến khác nếu cần */
+}
