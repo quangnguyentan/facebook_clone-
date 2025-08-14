@@ -4,6 +4,23 @@
 
 @theme {
   --color-icon-muted: #b0b3b8;
-  --color-primary : #4F5152
+  --color-primary : #4F5152;
+  --color-secondary : #F0F1F2;
+  --primary-button-background : #0866FF;
   /* ... thêm các biến khác nếu cần */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
 }

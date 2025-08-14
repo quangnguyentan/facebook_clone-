@@ -1,18 +1,22 @@
+"use client";
 import React from "react";
 import facebook_logo from "@/assets/facebook-logo.png";
 import Image from "next/image";
 import { Input } from "../ui/input";
 import { ArrowLeftIcon, SearchIcon } from "./Icon";
 import Link from "next/link";
-import { ACTION_MENU_ITEMS, NAV_ITEMS } from "@/libs/constants";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { NAV_ITEMS } from "@/libs/constants";
+import { useSelectedStore } from "@/store/useSelectedStore";
+import { ActionDropDown } from "./ActionDropDown";
 const Header = () => {
+  const { selected, setSelected } = useSelectedStore((state) => state);
   return (
     <header className="bg-[#252728] h-14 flex items-center justify-between px-4">
       <div className="flex items-center justify-center group gap-2">
         <div
           className="w-10 h-10 flex items-center justify-center 
-        group-focus-within:hover:w-10 group-focus-within:hover-h-10 group-focus-within:hover:bg-primary group-focus-within:hover:rounded-full"
+        group-focus-within:hover:w-10 group-focus-within:hover-h-10 
+        group-focus-within:hover:bg-primary group-focus-within:hover:rounded-full cursor-pointer"
         >
           <Image
             width={40}
@@ -37,38 +41,34 @@ const Header = () => {
         </div>
       </div>
       <div className="flex-1 h-full flex items-center justify-center">
-        <ul className="flex w-full h-full items-center justify-center ">
+        <ul className="flex w-full h-full items-center justify-center">
           {NAV_ITEMS?.map((item) => (
             <li
-              className="h-full flex items-center justify-center rounded-lg transition-colors duration-200 hover:bg-primary"
               key={item.id}
+              className="h-full flex items-center justify-center rounded-lg transition-colors duration-200 hover:bg-primary relative "
             >
               <Link
-                href={item?.path}
-                className="flex items-center justify-center h-full w-full px-16"
+                // href={item?.path}
+                href="#"
+                className="flex items-center justify-center h-full w-full px-16 "
+                onClick={() => setSelected(item?.label)}
               >
-                <item.icon className="w-6 h-6 stroke-icon-muted" />
+                <item.icon
+                  className={`w-6 h-6 ${
+                    selected === item?.label
+                      ? "text-blue-500 "
+                      : "text-icon-muted"
+                  }`}
+                />
+                {selected === item?.label && (
+                  <div className="absolute bottom-0 w-full h-1 bg-blue-500"></div>
+                )}
               </Link>
             </li>
           ))}
         </ul>
       </div>
-      <div>
-        <ul className="flex items-center justify-center space-x-3">
-          {ACTION_MENU_ITEMS?.map((item) => (
-            <li
-              key={item?.id}
-              className="rounded-full w-10 h-10 bg-primary flex items-center justify-center"
-            >
-              <item.icon className="w-5 h-5 text-white" fill="white" />
-            </li>
-          ))}
-          <Avatar>
-            <AvatarImage src="https://github.com/shadcn.png" />
-            <AvatarFallback>CN</AvatarFallback>
-          </Avatar>
-        </ul>
-      </div>
+      <ActionDropDown />
     </header>
   );
 };
